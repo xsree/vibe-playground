@@ -18,14 +18,14 @@
       <input type="text" id="title" value="跨平台框架">
 
       <div class="tabs">
-        <button class="tab on" data-p="p-md">✍️ Markdown</button>
+        <button class="tab on" data-p="p-md">✍️ 笔记内容</button>
         <button class="tab" data-p="p-bm">📁 从书签导入</button>
         <button class="tab" data-p="p-url">🔁 编辑已有笔记</button>
       </div>
 
       <div class="pane on" id="p-md">
         <textarea id="src" class="code" rows="17" spellcheck="false"></textarea>
-        <div class="hint">支持 <code># 标题</code>、<code>- 列表</code>、<code>1. 有序列表</code>、<code>[文字](链接)</code>、自动识别网址、<code>**粗体**</code>、<code>~~删除线~~</code>、<code>`代码`</code>、<code>&gt; 引用</code>、<code>---</code>、<code>- [ ] 待办</code>，行首缩进两格表示子项。</div>
+        <div class="hint" id="srcHint">支持 <code># 标题</code>、<code>- 列表</code>、<code>1. 有序列表</code>、<code>[文字](链接)</code>、自动识别网址、<code>**粗体**</code>、<code>~~删除线~~</code>、<code>`代码`</code>、<code>&gt; 引用</code>、<code>---</code>、<code>- [ ] 待办</code>，行首缩进两格表示子项。</div>
       </div>
 
       <div class="pane" id="p-bm">
@@ -51,14 +51,10 @@
       </div>
 
       <div class="row">
-        <label><input type="checkbox" id="editable" checked> 笔记内可编辑（压缩后仅约 2.6 KB）</label>
+        <label><input type="checkbox" id="useMd" checked> Markdown 格式</label>
+        <label><input type="checkbox" id="editable" checked> 笔记内可编辑<span id="edHint" style="color:var(--mu)"></span></label>
         <label id="keepWrap"><input type="checkbox" id="keep" checked> 保留源文本</label>
-        <label>编码 <select id="encMode">
-          <option value="auto">自动（取最短）</option>
-          <option value="zip">极限压缩（deflate）</option>
-          <option value="b64">Base64</option>
-          <option value="pct">百分号编码</option>
-        </select></label>
+        <label id="zipWrap"><input type="checkbox" id="useZip" checked> 启用压缩（deflate）</label>
       </div>
     </div>
 
@@ -77,14 +73,14 @@
     </div>
     <div class="row" style="margin:0 0 10px">
       <button class="btn pr" id="copy">📋 复制书签地址</button>
-      <a class="btn drag" id="dragLink" href="#" title="把我拖到书签栏">📌 拖到书签栏</a>
+      <a class="btn drag" id="dragLink" href="#" title="把我拖到书签栏">📒 拖到书签栏</a>
       <button class="btn" id="dl">⬇️ 下载为 .html</button>
     </div>
     <textarea id="url" class="code" rows="3" readonly></textarea>
     <ol class="steps">
-      <li><b>新建：</b>把「📌 拖到书签栏」拖到书签栏或书签文件夹里；拖不动就复制地址，然后新建书签，把地址粘贴到「网址」里。</li>
-      <li><b>修改：</b>可编辑笔记可以直接点右下角「编辑」，改完点「保存」（或按 Ctrl+S），会复制新地址；然后右键这个书签 →「修改」→ 用新地址替换网址。</li>
-      <li>内容里的 <code>#</code>、<code>%</code> 都会自动编码，不用自己处理。建议每个笔记控制在 64 KB 以内，方便同步。</li>
+      <li><b>新建：</b>把「📒 拖到书签栏」拖到书签栏或书签文件夹里；拖不动就复制地址，然后新建书签，把地址粘贴到「网址」里。</li>
+      <li><b>修改：</b>可编辑笔记可以直接点顶部工具栏「编辑」，改完点「完成」（或按 Ctrl+S / Cmd+S），顶部会出现虚线框「📒 笔记标题」链接，直接拖到书签栏即可保存新版（也可右键该链接复制地址替换旧书签）。</li>
+      <li>内容里的 <code>#</code>、<code>%</code> 都会自动编码，不用自己处理。建议每个笔记控制在 16 KB 以内（超过 32 KB 时 Chrome / Edge 书签同步可能失败）。</li>
     </ol>
   </div>
 </div>

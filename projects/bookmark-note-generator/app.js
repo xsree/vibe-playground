@@ -50,16 +50,33 @@ async function decZip(b64){
   return new Response(new Response(arr).body.pipeThrough(new DecompressionStream('deflate-raw'))).text()}
 
 /* ---------- 生成器（极限压缩版可编辑笔记模板） ---------- */
-var NOTE_CSS=':root{color-scheme:light dark}body{font:16px/1.7 system-ui;max-width:740px;margin:auto;padding:20px 18px 80px}a{color:#38f;text-decoration:none}a:hover{text-decoration:underline}h1{border-bottom:1px solid #8884}ul,ol{padding-left:1.4em}li:has(>input){list-style:none;margin-left:-1.3em}code{background:#8882;padding:1px 4px;border-radius:4px}blockquote{margin:0;padding:0 1em;border-left:3px solid #8884;opacity:.8}hr{border:0;border-top:1px solid #8884}';
-var EDIT_CSS='#b{position:fixed;right:16px;bottom:16px;display:flex;gap:8px}#b button{padding:6px 14px;border-radius:8px;border:1px solid #8884;background:Canvas;cursor:pointer}#s{width:100%;height:45vh;padding:8px;box-sizing:border-box;font:14px/1.5 monospace}';
-var NOTE_JS='D=document;M=t=>{let k,P=h=>\'\\v\'+(k.push(h)-1)+\'\\f\',A=(u,a)=>P(`<a href="${u}" target=_blank>${a||u}</a>`),I=x=>(k=[],x.replace(/[&<>"]/g,c=>\'&#\'+c.charCodeAt()+\';\').replace(/`([^`]+)`/g,(_,a)=>P(`<code>${a}</code>`)).replace(/\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g,(_,a,u)=>A(u,a)).replace(/https?:\\/\\/[^\\s<>"\\v\\f]+(?<![.,;:!?)\\]\'\\u3000-\\u303f\\uff00-\\uffef])/g,u=>A(u)).replace(/\\*\\*(.+?)\\*\\*/g,\'<b>$1</b>\').replace(/~~(.+?)~~/g,\'<s>$1</s>\').replace(/\\v(\\d+)\\f/g,(_,i)=>k[i])),o=\'\',l=\'\',p=0,F=q=>{l!=q&&(l&&(o+=`</${l}>`),q&&(o+=`<${q}>`),l=q,p=0)},m;for(let x of t.split(/\\r?\\n/)){if(!x.trim())F(\'\');else if(m=x.match(/^(#{1,4}) +(.*)/))F(\'\'),o+=`<h${m[1].length}>${I(m[2])}</h${m[1].length}>`;else if(/^ *([-*_])( *\\1){2,} *$/.test(x))F(\'\'),o+=\'<hr>\';else if(m=x.match(/^(\\s*)([-*+]|\\d+[.)]) +(.*)/)){let u=/\\d/.test(m[2])?\'ol\':\'ul\',c=m[3],q=c.match(/^\\[([ xX])\\] +(.*)/),d=m[1].replace(/\\t/g,\'  \').length>>1;F(u);o+=`<li${d?` style=margin-left:${d*1.4}em`:\'\'}>${q?`<input type=checkbox disabled${q[1]>\' \'?\' checked\':\'\'}> `:\'\'}${I(q?q[2]:c)}</li>`}else if(m=x.match(/^> ?(.*)/))F(\'\'),o+=`<blockquote>${I(m[1])}</blockquote>`;else F(\'p\'),o+=(p?\'<br>\':\'\')+I(x),p=1}return F(\'\'),o};d=0;(R=_=>v.innerHTML=M(s.value))();e.onclick=_=>{s.hidden^=1;e.textContent=s.hidden?\'编辑\':\'完成\';s.hidden||s.focus()};s.oninput=_=>(d=1,R());S=async _=>{let h=s.hidden,a=s.value,y=scrollY,o;s.hidden=1;s.textContent=a;e.textContent=\'编辑\';v.innerHTML=\'\';let b=new Uint8Array(await new Response(new Response(\'<!doctype html>\'+D.documentElement.outerHTML).body.pipeThrough(new CompressionStream(\'deflate-raw\'))).arrayBuffer()),z=\'\';for(let x of b)z+=String.fromCharCode(x);let u="'+BOOT_PRE+'"+btoa(z)+"'+BOOT_POST_SAFE+'";R();s.hidden=0;s.value=u;s.select();try{o=D.execCommand(\'copy\')}catch{}s.value=a;s.hidden=h;e.textContent=h?\'编辑\':\'完成\';scrollTo(0,y);o?(d=0,alert(`已复制(${(u.length/1024).toFixed(1)}KB),请替换书签网址`)):prompt(\'复制\',u)};k.onclick=S;onkeydown=q=>{(q.ctrlKey||q.metaKey)&&q.key==\'s\'&&(q.preventDefault(),S())};onbeforeunload=q=>d?q.preventDefault()||\'\':void 0';
+var NOTE_CSS=':root{color-scheme:light dark}body{font:16px/1.7 system-ui;max-width:740px;margin:auto;padding:16px 18px}a{color:#38f;text-decoration:none}a:hover{text-decoration:underline}h1{border-bottom:1px solid #8884}ul,ol{padding-left:1.4em}li:has(>input){list-style:none;margin-left:-1.3em}code{background:#8882;padding:1px 4px;border-radius:4px}blockquote{margin:0;padding:0 1em;border-left:3px solid #8884;opacity:.8}hr{border:0;border-top:1px solid #8884}';
+var EDIT_CSS='#b{position:sticky;top:10px;display:flex;gap:8px;width:fit-content;margin:0 0 8px auto}#b>*{padding:6px 12px;border-radius:8px;border:1px solid #8884;background:Canvas;font:14px system-ui;cursor:pointer}#g{border-style:dashed;cursor:grab}#s{width:100%;height:45vh;padding:8px;box-sizing:border-box;font:14px/1.5 monospace}';
+var NOTE_JS='D=document;M=t=>{let k,P=h=>\'\\v\'+(k.push(h)-1)+\'\\f\',A=(u,a)=>P(`<a href="${u}" target=_blank>${a||u}</a>`),I=x=>(k=[],x.replace(/[&<>"]/g,c=>\'&#\'+c.charCodeAt()+\';\').replace(/`([^`]+)`/g,(_,a)=>P(`<code>${a}</code>`)).replace(/\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g,(_,a,u)=>A(u,a)).replace(/https?:\\/\\/[^\\s<>"\\v\\f]+(?<![.,;:!?)\\]\'\\u3000-\\u303f\\uff00-\\uffef])/g,u=>A(u)).replace(/\\*\\*(.+?)\\*\\*/g,\'<b>$1</b>\').replace(/~~(.+?)~~/g,\'<s>$1</s>\').replace(/\\v(\\d+)\\f/g,(_,i)=>k[i])),o=\'\',l=\'\',p=0,F=q=>{l!=q&&(l&&(o+=`</${l}>`),q&&(o+=`<${q}>`),l=q,p=0)},m;for(let x of t.split(/\\r?\\n/)){if(!x.trim())F(\'\');else if(m=x.match(/^(#{1,4}) +(.*)/))F(\'\'),o+=`<h${m[1].length}>${I(m[2])}</h${m[1].length}>`;else if(/^ *([-*_])( *\\1){2,} *$/.test(x))F(\'\'),o+=\'<hr>\';else if(m=x.match(/^(\\s*)([-*+]|\\d+[.)]) +(.*)/)){let u=/\\d/.test(m[2])?\'ol\':\'ul\',c=m[3],q=c.match(/^\\[([ xX])\\] +(.*)/),d=m[1].replace(/\\t/g,\'  \').length>>1;F(u);o+=`<li${d?` style=margin-left:${d*1.4}em`:\'\'}>${q?`<input type=checkbox disabled${q[1]>\' \'?\' checked\':\'\'}> `:\'\'}${I(q?q[2]:c)}</li>`}else if(m=x.match(/^> ?(.*)/))F(\'\'),o+=`<blockquote>${I(m[1])}</blockquote>`;else F(\'p\'),o+=(p?\'<br>\':\'\')+I(x),p=1}return F(\'\'),o};d=0;(R=_=>v.innerHTML=M(s.value))();e.onclick=_=>{s.hidden^=1;e.textContent=s.hidden?\'编辑\':\'完成\';s.hidden?d&&S():s.focus()};s.oninput=_=>(d=1,g.hidden=1,R());S=async _=>{let h=s.hidden,q,z=\'\';g.hidden=1;g.removeAttribute(\'href\');g.textContent=\'\';s.hidden=1;s.textContent=s.value;e.textContent=\'编辑\';v.innerHTML=\'\';q=\'<!doctype html>\'+D.documentElement.outerHTML;R();s.hidden=h;e.textContent=h?\'编辑\':\'完成\';for(let x of new Uint8Array(await new Response(new Response(q).body.pipeThrough(new CompressionStream(\'deflate-raw\'))).arrayBuffer()))z+=String.fromCharCode(x);g.href="'+BOOT_PRE+'"+btoa(z)+"'+BOOT_POST_SAFE+'";g.textContent=(/^📒/.test(D.title)?\'\':\'📒 \')+D.title;g.hidden=0};g.onclick=q=>q.preventDefault();g.ondragend=_=>d=0;onkeydown=q=>{(q.ctrlKey||q.metaKey)&&q.key==\'s\'&&(q.preventDefault(),S())};onbeforeunload=q=>d?q.preventDefault()||\'\':void 0';
 
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function linkify(s){return esc(s).replace(/https?:\/\/[^\s<>"]+(?<![.,;:!?)\]'，。；：！？）])/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'})}
 
-function buildNote(title,src,editable,keep){
+var PLAIN_CSS=':root{color-scheme:light dark}body{font:16px/1.6 system-ui;max-width:46em;margin:auto;padding:16px}a{color:#38f}#v{white-space:pre-wrap;outline:0}';
+var PLAIN_EDIT_CSS='#b{position:sticky;top:8px;text-align:right}#b>*{padding:4px 8px;border:1px solid #8884;border-radius:6px;background:Canvas}#g{border-style:dashed}';
+function plainJs(zip){
+  var save=zip
+    ?'S=async(k=1)=>{g.hidden=1;g.removeAttribute("href");g.innerText="";v.contentEditable=!1;e.innerText="编辑";v.innerHTML=L(v.innerText);if(k){let z="",q="<!doctype html>"+D.documentElement.outerHTML;for(let x of new Uint8Array(await new Response(new Response(q).body.pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()))z+=String.fromCharCode(x);g.href="'+BOOT_PRE+'"+btoa(z)+"'+BOOT_POST_SAFE+'";g.innerText=D.title.replace(/^(?!📒)/,"📒 ");g.hidden=0}};'
+    :'S=(k=1)=>{g.hidden=1;g.removeAttribute("href");g.innerText="";v.contentEditable=!1;e.innerText="编辑";v.innerHTML=L(v.innerText);if(k){g.href="data:text/html;charset=utf-8,"+encodeURIComponent("<!doctype html>"+D.documentElement.outerHTML);g.innerText=D.title.replace(/^(?!📒)/,"📒 ");g.hidden=0}};';
+  return 'D=document;d=0;L=t=>new Option(t).innerHTML.replace(/https?:\\/\\/[^\\s<>"]*[^\\s<>".,;:!?)\\]\'\\u3000-\\u303f\\uff00-\\uffef]/g,u=>`<a href="${u}" target=_blank>${u}</a>`);'
+    +save
+    +'v.oninput=_=>(d=1,g.hidden=1);e.onclick=_=>{v.isContentEditable?S(d):(v.contentEditable=!0,e.innerText="完成",v.focus())};g.onclick=q=>q.preventDefault();g.ondragend=_=>d=0;onkeydown=q=>{(q.ctrlKey||q.metaKey)&&q.key=="s"&&(q.preventDefault(),S())};onbeforeunload=q=>d&&q.preventDefault()';
+}
+
+function buildNote(title,src,editable,keep,useMd,useZip){
+  if(!useMd){
+    var h='<!doctype html><meta charset=utf-8><meta name=viewport content=width=device-width><title>'+esc(title||'笔记')+'</title><style>'+PLAIN_CSS+(editable?PLAIN_EDIT_CSS:'')+'</style>';
+    if(editable)return h+'<div id=b><a id=g hidden></a> <button id=e>编辑</button></div><main id=v>'+linkify(src)+'</main><script>'+plainJs(useZip)+'</'+'script>';
+    return h+'<main id=v>'+linkify(src)+'</main>';
+  }
   var h='<!doctype html><meta charset=utf-8><meta name=viewport content=width=device-width><title>'+esc(title||'笔记')+'</title><style>'+NOTE_CSS+(editable?EDIT_CSS:'')+'</style>';
   if(editable){
-    h+='<textarea id=s hidden>'+esc(src)+'</textarea><main id=v></main><div id=b><button id=e>编辑</button><button id=k>保存</button></div><script>'+NOTE_JS+'</'+'script>';
+    h+='<div id=b><a id=g hidden></a><button id=e>编辑</button></div><textarea id=s hidden>'+esc(src)+'</textarea><main id=v></main><script>'+NOTE_JS+'</'+'script>';
   }else{
     h+=(keep?'<textarea id=s hidden>'+esc(src)+'</textarea>':'')+'<main>'+md(src)+'</main>';
   }
@@ -78,29 +95,39 @@ var SAMPLE=['# 跨平台框架','','## 移动端 / 全平台',
 $('src').value=SAMPLE;
 
 
-var curUrl='',curHtml='',timer,seq=0;
+var curUrl='',curHtml='',timer,seq=0,plainZip=false;
+var MD_HINT='支持 <code># 标题</code>、<code>- 列表</code>、<code>1. 有序列表</code>、<code>[文字](链接)</code>、自动识别网址、<code>**粗体**</code>、<code>~~删除线~~</code>、<code>`代码`</code>、<code>&gt; 引用</code>、<code>---</code>、<code>- [ ] 待办</code>，行首缩进两格表示子项。';
+var PLAIN_HINT='纯文本所见即所得（WYSIWYG）模式：保留换行，自动识别 <code>https://</code> 网址为可点击链接；开启「笔记内可编辑」后可直接就地编辑。';
+function syncOpts(){
+  var isMd=$('useMd').checked,ed=$('editable').checked;
+  $('zipWrap').style.opacity=isMd?.4:1;$('useZip').disabled=isMd;
+  if(isMd)$('useZip').checked=true;
+  var noKeep=ed||!isMd;
+  $('keepWrap').style.opacity=noKeep?.4:1;$('keep').disabled=noKeep;
+  $('srcHint').innerHTML=isMd?MD_HINT:PLAIN_HINT;
+  $('edHint').textContent=isMd?'（Markdown 约 2.55 KB）':($('useZip').checked?'（纯文本压缩）':'（纯文本 < 1 KB）');
+}
 async function update(){
-  var id=++seq,ed=$('editable').checked;
-  $('keepWrap').style.opacity=ed?.4:1;$('keep').disabled=ed;
-  var html=buildNote($('title').value.trim(),$('src').value,ed,$('keep').checked);
+  var id=++seq,isMd=$('useMd').checked,ed=$('editable').checked,zip=$('useZip').checked;
+  syncOpts();
+  var html=buildNote($('title').value.trim(),$('src').value,ed,$('keep').checked,isMd,zip);
   curHtml=html;
-  var mode=$('encMode').value,u64=enc(html,'b64'),upc=enc(html,'pct'),uzip=await encZip(html);
+  var u64=enc(html,'b64'),upc=enc(html,'pct'),uauto=upc.length<=u64.length?upc:u64,uzip=await encZip(html);
   if(id!==seq)return;
-  if(mode==='b64')curUrl=u64;
-  else if(mode==='pct')curUrl=upc;
-  else if(mode==='zip')curUrl=uzip||(upc.length<=u64.length?upc:u64);
-  else{curUrl=upc.length<=u64.length?upc:u64;if(uzip&&uzip.length<curUrl.length)curUrl=uzip}
+  curUrl=zip?(uzip||uauto):uauto;
   $('url').value=curUrl;
-  var a=$('dragLink');a.href=curUrl;a.textContent='📌 '+($('title').value.trim()||'笔记');
+  var t=$('title').value.trim()||'笔记',a=$('dragLink');a.href=curUrl;a.textContent=(t.startsWith('📒')?'':'📒 ')+t;
   var n=curUrl.length,kb=(n/1024).toFixed(2)+' KB';$('len').textContent=n.toLocaleString()+' 字符 · '+kb;
   var b=$('badge');
-  if(n<16384){b.className='badge g';b.textContent='很好'}
-  else if(n<65536){b.className='badge y';b.textContent='可用，建议精简'}
+  if(n<16384){b.className='badge g';b.textContent='很好，可安全同步'}
+  else if(n<32768){b.className='badge y';b.textContent='偏大，建议精简'}
   else{b.className='badge r';b.textContent='过大，可能同步失败'}
   $('alt').textContent=(uzip?'压缩 '+(uzip.length/1024).toFixed(2)+' KB / ':'')+'Base64 '+(u64.length/1024).toFixed(2)+' KB / 百分号 '+(upc.length/1024).toFixed(2)+' KB';
   clearTimeout(timer);timer=setTimeout(function(){$('preview').srcdoc=curHtml},150)}
 ['title','src'].forEach(function(id){$(id).addEventListener('input',update)});
-['editable','keep','encMode'].forEach(function(id){$(id).addEventListener('change',update)});
+$('useMd').addEventListener('change',function(){if(!$('useMd').checked)$('useZip').checked=plainZip;update()});
+$('useZip').addEventListener('change',function(){if(!$('useMd').checked)plainZip=$('useZip').checked;update()});
+['editable','keep'].forEach(function(id){$(id).addEventListener('change',update)});
 
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
 function copyText(t){
@@ -145,23 +172,28 @@ drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remov
 $('bmGo').onclick=function(){
   var f=folders[$('folders').value];if(!f)return;var out=['# '+f.name,''];dlToMd(f.dl,0,out);
   $('title').value=f.name;$('src').value=out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
-  showTab('p-md');update();toast('已转换「'+f.name+'」，可以继续添加备注')};
+  $('useMd').checked=true;showTab('p-md');update();toast('已转换「'+f.name+'」，可以继续添加备注')};
 
 /* 读取已有 data URL（兼容 deflate 压缩版与未压缩版） */
 $('urlGo').onclick=async function(){
-  var u=$('oldUrl').value.trim(),html;
+  var u=$('oldUrl').value.trim(),html,isZip=false;
   try{
     var ci=u.indexOf(',');if(!/^data:/i.test(u)||ci<0)throw 0;
     var meta=u.slice(0,ci),body=u.slice(ci+1);
     if(/;base64$/i.test(meta)){var bin=atob(decodeURIComponent(body)),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);html=new TextDecoder().decode(arr)}
     else html=decodeURIComponent(body);
     var zm=html.match(/fetch\('data:;base64,([^']+)'\).*DecompressionStream\('deflate-raw'\)/);
-    if(zm)html=await decZip(zm[1]);
+    if(zm){isZip=true;html=await decZip(zm[1])}
   }catch(e){toast('这不是有效的 data: 地址');return}
-  var doc=new DOMParser().parseFromString(html,'text/html'),s=doc.getElementById('s'),src;
-  if(s&&s.tagName==='TEXTAREA')src=s.textContent;
-  else{src=Array.prototype.map.call(doc.querySelectorAll('a[href]'),function(a){return '- ['+cleanT(a.textContent)+']('+cleanU(a.getAttribute('href'))+')'}).join('\n');toast('没有源文本，只提取出了链接')}
-  $('title').value=(doc.title||'笔记').trim();$('src').value=src;$('editable').checked=!!doc.querySelector('script');
+  var doc=new DOMParser().parseFromString(html,'text/html'),s=doc.getElementById('s'),v=doc.getElementById('v'),src,isMd=true;
+  if(s&&s.tagName==='TEXTAREA'){src=s.textContent;isMd=true}
+  else if(v){
+    var c=v.cloneNode(true);
+    c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});
+    c.querySelectorAll('div,p').forEach(function(d){if(d.previousSibling)d.before('\n')});
+    src=c.textContent;isMd=false;plainZip=isZip;
+  }else{src=Array.prototype.map.call(doc.querySelectorAll('a[href]'),function(a){return '- ['+cleanT(a.textContent)+']('+cleanU(a.getAttribute('href'))+')'}).join('\n');toast('没有源文本，只提取出了链接')}
+  $('title').value=(doc.title||'笔记').trim();$('src').value=src;$('useMd').checked=isMd;$('editable').checked=!!doc.querySelector('script');$('useZip').checked=isMd?true:isZip;
   showTab('p-md');update()};
 
 update();
