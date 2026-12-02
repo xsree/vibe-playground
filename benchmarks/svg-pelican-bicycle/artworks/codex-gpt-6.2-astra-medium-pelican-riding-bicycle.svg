@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="title desc">
+  <title id="title">The Coast Road</title>
+  <desc id="desc">一只系着红领巾的白鹈鹕沿海堤向右骑行。它用一侧翅尖搭住车把，两只蹼足分别蹬在高低错开的踏板上。</desc>
+  <defs>
+    <pattern id="sand" width="13" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="4" r=".8" fill="#6a6855" opacity=".28"/>
+      <circle cx="9" cy="9" r=".55" fill="#6a6855" opacity=".22"/>
+    </pattern>
+    <g id="diameter" stroke="#778c84" stroke-width="1.6"><path d="M-84 0H84 M-81 -22L81 22 M-73 -42L73 42"/></g>
+    <g id="wheel">
+      <circle r="92" fill="#223d3c"/><circle r="85" fill="#efdfb9"/>
+      <circle r="81" fill="#c8d6c4"/><circle r="80" fill="#e6e3cb"/>
+      <use href="#diameter"/><use href="#diameter" transform="rotate(45)"/>
+      <use href="#diameter" transform="rotate(90)"/><use href="#diameter" transform="rotate(135)"/>
+      <circle r="9" fill="#35524c"/><circle r="4" fill="#f3dfb6"/>
+    </g>
+  </defs>
+  <rect width="900" height="680" fill="#f5ebd4"/>
+  <path d="M28 28H872V579H28Z" fill="#e9e3cb"/>
+  <circle cx="641" cy="180" r="102" fill="#ecae69"/>
+  <g fill="#829d90">
+    <path d="M28 368Q110 346 146 354T247 345L304 368V398H28Z"/>
+    <path d="M628 372Q692 348 724 350L770 324L802 334L841 310L872 318V394H628Z"/>
+  </g>
+  <path d="M28 374H872V496H28Z" fill="#aac5b6"/>
+  <g fill="none" stroke="#eef0d7" stroke-width="3">
+    <path d="M45 402h72m12 0h18m-66 22h97m532-31h90m22 0h28m-122 43h80m-44 12h95"/>
+  </g>
+  <path d="M28 484Q337 463 872 466V579H28Z" fill="#e6cfa4"/>
+  <path d="M28 494Q359 470 872 474" fill="none" stroke="#fff1cc" stroke-width="4"/>
+  <path d="M28 503L872 482V579H28Z" fill="url(#sand)"/>
+  <g fill="#294440" font-family="Georgia,serif">
+    <text x="56" y="96" font-size="53" font-style="italic">The Coast Road</text>
+  </g>
+  <g fill="#38534c" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">
+    <text x="59" y="123">A SEASIDE CYCLING PRINT</text>
+  </g>
+  <g fill="none" stroke="#58746b" stroke-width="2.5" stroke-linecap="round">
+    <path d="M731 151q9 -5 16 3q4 -10 15 -11m21 37q6 -4 12 1q3 -7 10 -7"/>
+  </g>
+  <ellipse cx="457" cy="561" rx="230" ry="7" fill="#9d9d7d" opacity=".55"/>
+  <use href="#wheel" x="311" y="468"/><use href="#wheel" x="607" y="468"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="frame" d="M311 468L405 352L457 465ZM405 352L551 333L457 465M547 314L561 360Q578 422 607 468" stroke="#233f3e" stroke-width="14"/>
+    <path d="M311 468L405 352L457 465ZM405 352L551 333L457 465M547 314L561 360Q578 422 607 468" stroke="#d15d42" stroke-width="8"/>
+    <path d="M405 352l-10 -29m153 -8l-8 -30l24 -6q12 -5 7 -14l-5 -4" stroke="#334a45" stroke-width="8"/>
+    <path d="M559 264l12 -4" stroke="#795036" stroke-width="10"/>
+    <path d="M371 321q16 8 43 0" stroke="#3c3931" stroke-width="13"/>
+    <path d="M309 458l143 -12a20 20 0 1 1 5 39l-146 -7a10 10 0 0 1 -2 -20Z" stroke="#46584d" stroke-width="3"/>
+    <circle cx="457" cy="465" r="19" stroke="#42564c" stroke-width="6"/>
+    <path d="M457 465l-32 -27m32 27l32 27" stroke="#36473f" stroke-width="7"/>
+    <path d="M410 438h32m30 54h34" stroke="#293a35" stroke-width="8"/>
+  </g>
+  <!-- The feet overlap their respective pedals. -->
+  <g stroke="#513f32" stroke-width="3" stroke-linejoin="round">
+    <path d="M365 304q-5 40 16 62l39 49l-8 13l-10 6q17 4 38 -1l-11 -12l2 -11l-31 -61l3 -39Z" fill="#c48349"/>
+    <path d="M390 307q10 31 47 49l25 13l-1 76l16 31l-10 11q21 5 42 -1l-17 -11l-14 -34l4 -80q0 -9 -9 -16l-52 -48Z" fill="#e6a859"/>
+  </g>
+  <!-- Far wing reaches the bars. -->
+  <path d="M394 244q63 -1 92 12q36 13 75 1q11 -2 12 4q0 12 -19 16q-81 21 -160 4Z" fill="#bec7b8" stroke="#334b46" stroke-width="3.5"/>
+  <!-- Back, long folded neck and crown form one continuous silhouette. -->
+  <path d="M241 272q28 3 69 -23q39 -24 75 -17q25 1 34 -12q9 -14 4 -38q-4 -27 11 -46l-12 2l16 -13l-9 -1q24 -18 48 -9q23 8 27 31q1 20 -19 36q-22 16 -18 40q8 39 -7 66q-16 30 -53 36q-65 9 -110 -27l-55 -7l20 -7Z" fill="#fff5d9" stroke="#304640" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M456 181q-18 28 -12 55q8 52 -39 73q-31 13 -65 3q62 31 105 -3q29 -26 20 -79q-6 -26 11 -46Z" fill="#d3d4be"/>
+  <path d="M254 269l-37 -6l22 15l-15 1l38 15l53 2l36 -26Z" fill="#293e3c" stroke="#304640" stroke-width="3"/>
+  <path d="M391 248q-35 -22 -77 3q-28 15 -61 20q26 21 61 26q52 7 77 -28q7 -11 0 -21Z" fill="#e7e5cf" stroke="#415750" stroke-width="3"/>
+  <g fill="none" stroke="#8f9d8c" stroke-width="2.5" stroke-linecap="round">
+    <path d="M280 275q32 3 63 -17m-51 25q37 2 66 -20m-46 26q35 -1 60 -22"/>
+  </g>
+  <path d="M422 209q20 10 44 4l1 11q-29 8 -47 -3Z" fill="#bf503d" stroke="#563e32" stroke-width="2.5"/>
+  <path d="M423 215q-21 -17 -43 -9l-23 -11q12 22 32 21l-10 9q25 0 44 -10Z" fill="#cb5c44" stroke="#563e32" stroke-width="2.5"/>
+  <!-- Expandable pouch and the hooked upper mandible. -->
+  <path d="M479 151q54 12 173 17q-25 18 -82 34q-63 19 -88 -12q-16 -19 -3 -39Z" fill="#e89a66" stroke="#594a39" stroke-width="3.5"/>
+  <path d="M489 170q12 25 38 29m-24 -27q22 22 44 23" fill="none" stroke="#ca7954" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M484 144q68 6 159 16q18 2 13 12l-8 9l1 -10q-110 -1 -171 -13Z" fill="#f3c577" stroke="#504637" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="474" cy="141" r="10" fill="#d1ad63"/><circle cx="474" cy="141" r="6" fill="#253b38"/><circle cx="476" cy="139" r="2" fill="#fff5db"/>
+  <path d="M489 150l9 1" stroke="#705b43" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M28 600H872" stroke="#53685c" stroke-width="1.5"/>
+  <text x="30" y="647" fill="#2d4842" font-family="Georgia,serif" font-size="32">Pelecanus <tspan font-style="italic">on two wheels</tspan></text>
+  <text x="871" y="641" text-anchor="end" fill="#3d574f" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="2.5">NATURAL HISTORY  /  CYCLING</text>
+</svg>

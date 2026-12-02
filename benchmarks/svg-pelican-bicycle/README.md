@@ -9,7 +9,7 @@
 纯手写 SVG 的造型能力：能否让鹈鹕与自行车两个主体比例合理、语义清晰。
 
 ## 答卷
-- 画廊：[index.html](index.html)（数据来自 [gallery-data.js](gallery-data.js)，已登记 75 条，记录见下方 [已有结果](#已有结果)）。
+- 画廊：[index.html](index.html)（数据来自 [gallery-data.js](gallery-data.js)，已登记 89 条，记录见下方 [已有结果](#已有结果)）。
 - `vendor` 统一填英文厂商名称（如 Alibaba、Ant、ByteDance、Xiaomi），`model` 保留模型名。前端直接从 `gallery-data.js` 的 `vendor` 字段生成厂商列表、模型分组和筛选，不维护内置厂商名单；新增或更名需同步更新数据与记录文档。
 - 默认采用连续排列的画廊，桌面标准尺寸每行 5 幅，提供大图、标准、紧凑三种尺寸；可按厂商、模型或平台分组。筛选栏滚动时吸顶，视图、尺寸和分组偏好保存在浏览器本地。
 - 每幅作品可加入对比，最多同时选择 4 幅；筛选和切换视图时保留已选作品。选择 2–4 幅后打开对比台，可固定一幅作为参照，通过下拉列表或“下一幅”替换其他作品，并切换浅灰、深灰、棋盘格底色。手机采用纵向排列，SVG 均完整展示、保持原始比例。
@@ -22,12 +22,14 @@
 
 ### 已有结果
 
-排序规则：先按**模型厂商**分组（统一使用英文厂商名，按 A→Z 排列），分组内按**版本号升序**，同版本按**轻量款 → 旗舰款**排列。画廊已登记共 **75** 条。
+排序规则：先按**模型厂商**分组（统一使用英文厂商名，按 A→Z 排列），分组内按**版本号升序**，同版本按**轻量款 → 旗舰款**排列。画廊已登记共 **89** 条。
 
 - **Alibaba**
   - Qwen3.8-27B + WorkBuddy：`artworks/WorkBuddy-Qwen3.8-27B-medium-pelican-riding-bicycle.svg`（日期未记录；effort: medium）
   - qwen-3.8-flash-next + 千问办公：`artworks/QwenWork-Desktop-qwen-3.8-flash-next-high-pelican-riding-bicycle.svg`（2026-08-31）
   - Qwen-3.8-Max + 千问办公：`artworks/QwenWork-Desktop-Qwen-3.8-Max-high-pelican-riding-bicycle.svg`（2026-08-31）
+  - Qwen4-Max + QoderCN：`artworks/QoderCN-Qwen4-Max-high-pelican-riding-bicycle.svg`（2026-12-02）
+  - Qwen4-Max（动态版）+ QoderCN：`artworks/QoderCN-Qwen4-Max-high-animated-pelican-riding-bicycle.svg`（2026-12-02）
 - **Ant**
   - ling-3.0-flash-fin-free + OpenCode：`artworks/opencode-ling-3.0-flash-fin-free-high-pelican-riding-bicycle.svg`（2026-09-23）
 - **Anthropic**
@@ -62,6 +64,10 @@
   - Gemini-4-Argon（动态版）+ Antigravity：`artworks/Antigravity-Gemini-4-Argon-high-animated-pelican-riding-bicycle.svg`（2026-10-21）
   - Gemini-4-Carbon + Antigravity：`artworks/Antigravity-Gemini-4-Carbon-medium-pelican-riding-bicycle.svg`（2026-11-11）
   - Gemini-4-Carbon（动态版）+ Antigravity：`artworks/Antigravity-Gemini-4-Carbon-medium-animated-pelican-riding-bicycle.svg`（2026-11-11）
+  - Gemini-4-Neon + Antigravity：`artworks/Antigravity-Gemini-4-Neon-medium-pelican-riding-bicycle.svg`（2026-12-02）
+  - Gemini-4-Neon（动态版）+ Antigravity：`artworks/Antigravity-Gemini-4-Neon-medium-animated-pelican-riding-bicycle.svg`（2026-12-02）
+  - Gemini-4-Hydrogen + Antigravity：`artworks/Antigravity-Gemini-4-Hydrogen-high-pelican-riding-bicycle.svg`（2026-12-02）
+  - Gemini-4-Hydrogen（动态版）+ Antigravity：`artworks/Antigravity-Gemini-4-Hydrogen-high-animated-pelican-riding-bicycle.svg`（2026-12-02）
 - **Meta**
   - muse-spark-1.2-contributor-free + OpenCode：`artworks/opencode-muse-spark-1.2-contributor-free-high-pelican-riding-bicycle.svg`（2026-08-31）
   - muse-spark-1.3-contributor-free + OpenCode：`artworks/opencode-muse-spark-1.3-contributor-free-high-pelican-riding-bicycle.svg`（2026-09-04）
@@ -76,6 +82,7 @@
   - Kimi-K3 + Codex：`artworks/Codex-Kimi-K3-high-pelican-riding-bicycle.svg`（2026-10-22）
   - Kimi-K3 + WorkBuddy：`artworks/WorkBuddy-Kimi-K3-high-pelican-riding-bicycle.svg`（2026-08-31）
   - Kimi-K3（动态版）+ WorkBuddy：`artworks/WorkBuddy-Kimi-K3-high-animated-pelican-riding-bicycle.svg`（2026-09-09）
+  - Kimi-K3.1-Pro + WorkBuddy：`artworks/WorkBuddy-Kimi-K3.1-Pro-high-pelican-riding-bicycle.svg`（2026-12-02）
 - **NVIDIA**
   - nemotron-3-ultra-free + OpenCode：`artworks/opencode-nemotron-3-ultra-free-high-pelican-riding-bicycle.svg`（2026-08-31）
   - nemotron-3.5-lightning + OpenCode：`artworks/opencode-nemotron-3.5-lightning-high-pelican-riding-bicycle.svg`（2026-08-31）
@@ -97,12 +104,17 @@
   - GPT-6.1-Sol + Zed：`artworks/zed-gpt-6.1-sol-high-pelican-riding-bicycle.svg`（2026-10-21）
   - GPT-6.1-Terra + Codex：`artworks/codex-gpt-6.1-terra-high-pelican-riding-bicycle.svg`（2026-10-27）
   - GPT-6.1-Terra + Codex：`artworks/codex-gpt-6.1-terra-max-pelican-riding-bicycle.svg`（2026-10-27；effort: max）
+  - GPT-6.2-Sol + Codex：`artworks/codex-gpt-6.2-sol-high-pelican-riding-bicycle.svg`（2026-12-02）
+  - GPT-6.2-Sol（动态版）+ Codex：`artworks/codex-gpt-6.2-sol-high-animated-pelican-riding-bicycle.svg`（2026-12-02）
+  - GPT-6.2-Astra + Codex：`artworks/codex-gpt-6.2-astra-medium-pelican-riding-bicycle.svg`（2026-12-02）
+  - GPT-6.2-Astra（动态版）+ Codex：`artworks/codex-gpt-6.2-astra-medium-animated-pelican-riding-bicycle.svg`（2026-12-02）
 - **StepFun**
+  - Step-5（动态版）+ WorkBuddy：`artworks/WorkBuddy-Step-5-high-animated-pelican-riding-bicycle.svg`（2026-12-02）
   - Step-5-Preview（动态版）+ Trae：`artworks/Trae-Step-5-Preview-high-animated-pelican-riding-bicycle.svg`（2026-10-21）
 - **Tencent**
   - Hy3 + WorkBuddy：`artworks/WorkBuddy-Hy3-high-pelican-riding-bicycle.svg`（2026-08-31）
   - Hy4 + WorkBuddy：`artworks/WorkBuddy-Hy4-high-pelican-riding-bicycle.svg`（2026-09-04）
-  - Hy4（v2 版）+ WorkBuddy：`artworks/WorkBuddy-Hy4-high-pelican-riding-bicycle-v2.svg`（2026-09-09）
+  - Hy4（动态版）+ WorkBuddy：`artworks/WorkBuddy-Hy4-high-animated-pelican-riding-bicycle.svg`（2026-09-09）
   - Hy4-preview + Codex：`artworks/Codex-Hy4-preview-high-pelican-riding-bicycle.svg`（2026-10-22）
 - **Xiaomi**
   - mimo-v2.5-free + OpenCode：`artworks/opencode-mimo-v2.5-free-high-pelican-riding-bicycle.svg`（2026-08-31）
@@ -115,3 +127,5 @@
   - GLM-5.3-FlashX + Trae：`artworks/Trae-GLM-5.3-FlashX-xhigh-pelican-riding-bicycle.svg`（2026-10-22）
   - GLM-5.3 + WorkBuddy：`artworks/WorkBuddy-GLM-5.3-high-pelican-riding-bicycle.svg`（2026-08-31）
   - GLM-5.3 + Codex：`artworks/Codex-GLM-5.3-high-pelican-riding-bicycle.svg`（2026-10-22）
+  - GLM-5.4 + WorkBuddy：`artworks/WorkBuddy-GLM-5.4-high-pelican-riding-bicycle.svg`（2026-12-02）
+  - GLM-5.4（动态版）+ WorkBuddy：`artworks/WorkBuddy-GLM-5.4-high-animated-pelican-riding-bicycle.svg`（2026-12-02）

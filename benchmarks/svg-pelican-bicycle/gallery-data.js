@@ -223,7 +223,8 @@ window.PELICAN_RESULTS = [
     "vendor": "Tencent",
     "model": "Hy4",
     "effort": "high",
-    "file": "artworks/WorkBuddy-Hy4-high-pelican-riding-bicycle-v2.svg"
+    "animated": true,
+    "file": "artworks/WorkBuddy-Hy4-high-animated-pelican-riding-bicycle.svg"
   },
   {
     "harness": "WorkBuddy",
@@ -536,5 +537,110 @@ window.PELICAN_RESULTS = [
     "effort": "medium",
     "animated": true,
     "file": "artworks/Antigravity-Gemini-4-Carbon-medium-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Codex",
+    "vendor": "OpenAI",
+    "model": "GPT-6.2-Astra",
+    "effort": "medium",
+    "file": "artworks/codex-gpt-6.2-astra-medium-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Codex",
+    "vendor": "OpenAI",
+    "model": "GPT-6.2-Astra",
+    "effort": "medium",
+    "animated": true,
+    "file": "artworks/codex-gpt-6.2-astra-medium-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Antigravity",
+    "vendor": "Google",
+    "model": "Gemini-4-Neon",
+    "effort": "medium",
+    "file": "artworks/Antigravity-Gemini-4-Neon-medium-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Codex",
+    "vendor": "OpenAI",
+    "model": "GPT-6.2-Sol",
+    "effort": "high",
+    "file": "artworks/codex-gpt-6.2-sol-high-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Antigravity",
+    "vendor": "Google",
+    "model": "Gemini-4-Neon",
+    "effort": "medium",
+    "animated": true,
+    "file": "artworks/Antigravity-Gemini-4-Neon-medium-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Codex",
+    "vendor": "OpenAI",
+    "model": "GPT-6.2-Sol",
+    "effort": "high",
+    "animated": true,
+    "file": "artworks/codex-gpt-6.2-sol-high-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Antigravity",
+    "vendor": "Google",
+    "model": "Gemini-4-Hydrogen",
+    "effort": "high",
+    "file": "artworks/Antigravity-Gemini-4-Hydrogen-high-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "Antigravity",
+    "vendor": "Google",
+    "model": "Gemini-4-Hydrogen",
+    "effort": "high",
+    "animated": true,
+    "file": "artworks/Antigravity-Gemini-4-Hydrogen-high-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "WorkBuddy",
+    "vendor": "StepFun",
+    "model": "Step-5",
+    "effort": "high",
+    "animated": true,
+    "file": "artworks/WorkBuddy-Step-5-high-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "WorkBuddy",
+    "vendor": "Moonshot",
+    "model": "Kimi-K3.1-Pro",
+    "effort": "high",
+    "file": "artworks/WorkBuddy-Kimi-K3.1-Pro-high-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "WorkBuddy",
+    "vendor": "Zhipu",
+    "model": "GLM-5.4",
+    "effort": "high",
+    "file": "artworks/WorkBuddy-GLM-5.4-high-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "WorkBuddy",
+    "vendor": "Zhipu",
+    "model": "GLM-5.4",
+    "effort": "high",
+    "animated": true,
+    "file": "artworks/WorkBuddy-GLM-5.4-high-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "QoderCN",
+    "vendor": "Alibaba",
+    "model": "Qwen4-Max",
+    "effort": "high",
+    "animated": true,
+    "file": "artworks/QoderCN-Qwen4-Max-high-animated-pelican-riding-bicycle.svg"
+  },
+  {
+    "harness": "QoderCN",
+    "vendor": "Alibaba",
+    "model": "Qwen4-Max",
+    "effort": "high",
+    "file": "artworks/QoderCN-Qwen4-Max-high-pelican-riding-bicycle.svg"
   }
 ];
